@@ -1,0 +1,49 @@
+{
+  "id": "trHUYCZBlkuXMpvP",
+  "name": "My workflow 2",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-09T07:10:36.933Z",
+  "updatedAt": "2026-12-09T07:56:14.981Z",
+  "isArchived": false,
+  "versionId": "d9742d18-fe76-4164-b13a-d45307a3aded",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        0
+      ],
+      "id": "417b60ed-6fcf-4c92-a74b-7b864a7e3d87",
+      "name": "On form submission",
+      "webhookId": "b1f1bc11-6e29-4208-b775-78491b434283"
+    }
+  ],
+  "connections": {},
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "trHUYCZBlkuXMpvP",
+      "projectId": "TqIzKspkvA9aIzQA",
+      "createdAt": "2026-12-09T07:10:36.940Z",
+      "updatedAt": "2026-12-09T07:10:36.940Z"
+    }
+  ],
+  "activeVersion": null
+}
