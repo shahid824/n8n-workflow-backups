@@ -1,0 +1,203 @@
+{
+  "id": "encAiI5TdBD7mdDS",
+  "name": "My workflow",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-09T03:50:46.452Z",
+  "updatedAt": "2026-12-11T17:34:40.770Z",
+  "isArchived": false,
+  "versionId": "3a520202-0f2c-4b51-9f22-142ebe1ac9ce",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nI am your Ai Assistant. How can I assist you today?",
+        "options": {
+          "inputPlaceholder": "Type your question..",
+          "responseMode": "lastNode"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "03ec2241-5964-45b2-afd0-4eb05555c9b5",
+      "name": "When chat message received",
+      "webhookId": "0c6f5fb9-b5a9-4a36-854d-36e76233cb66"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "62d02c55-1e96-47be-a782-f77a1ac44239",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        176,
+        320
+      ],
+      "id": "442e6975-c3e0-48c0-83cd-8c79ff739336",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "sendTo": "shahid110705@gmail.com",
+        "subject": "Report ",
+        "emailType": "text",
+        "message": "=this is the message : \nChat Input / What was Asked ? \n: {{ $json.chatInput }}\nAction : {{ $json.action }}\nSession Id  : {{ $json.sessionId }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        496,
+        144
+      ],
+      "id": "c5197891-3341-4921-900f-beee082df45e",
+      "name": "Send a message in Gmail",
+      "webhookId": "f9af7b27-7e0a-4f4e-a5a3-a040927974e8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "AmBkiEZGUpOAHFOD",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        96,
+        208
+      ],
+      "id": "099f35c1-950a-4dd5-b154-307f44b83c5c",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "MiW6hjOjbppUGd2C",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        384,
+        208
+      ],
+      "id": "a07d6fc6-e495-43c2-ab76-b48618960c7f",
+      "name": "Append row in sheet in Google Sheets"
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "encAiI5TdBD7mdDS",
+      "projectId": "TqIzKspkvA9aIzQA",
+      "createdAt": "2026-12-09T03:50:46.454Z",
+      "updatedAt": "2026-12-09T03:50:46.454Z"
+    }
+  ],
+  "activeVersion": null
+}
