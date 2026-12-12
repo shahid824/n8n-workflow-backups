@@ -1,0 +1,78 @@
+{
+  "id": "8E5SvqFy97f6c2qO",
+  "name": "My workflow 3",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-12T04:31:15.971Z",
+  "updatedAt": "2026-12-12T04:40:17.215Z",
+  "isArchived": false,
+  "versionId": "908afa59-519e-47d6-bd69-9194fb1b85b5",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        -16
+      ],
+      "id": "67990866-c649-4b97-ac69-28655968d874",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:5678/api/v1/workflows",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -112,
+        -16
+      ],
+      "id": "3b5bf464-780e-4ff4-a4fb-c8781cf7308b",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "d6rO8KHarYQ4G3re",
+          "name": "Header Auth account 2"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "8E5SvqFy97f6c2qO",
+      "projectId": "TqIzKspkvA9aIzQA",
+      "createdAt": "2026-12-12T04:31:15.984Z",
+      "updatedAt": "2026-12-12T04:31:15.984Z"
+    }
+  ],
+  "activeVersion": null
+}
