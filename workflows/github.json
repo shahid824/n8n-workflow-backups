@@ -1,0 +1,154 @@
+{
+  "id": "8E5SvqFy97f6c2qO",
+  "name": "github",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-12T04:31:15.971Z",
+  "updatedAt": "2026-12-12T05:18:30.782Z",
+  "isArchived": false,
+  "versionId": "e30dc63b-ea6c-4bfc-865a-3417dce181b6",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -800,
+        -16
+      ],
+      "id": "67990866-c649-4b97-ac69-28655968d874",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:5678/api/v1/workflows",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -528,
+        -16
+      ],
+      "id": "3b5bf464-780e-4ff4-a4fb-c8781cf7308b",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "d6rO8KHarYQ4G3re",
+          "name": "Header Auth account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        -272,
+        -16
+      ],
+      "id": "c0f02d38-9161-46b0-a966-b79e0d694c4a",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "owner": {
+          "__rl": true,
+          "value": "shahid824",
+          "mode": "list",
+          "cachedResultName": "shahid824",
+          "cachedResultUrl": "https://github.com/shahid824"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "n8n-workflow-backups",
+          "mode": "list",
+          "cachedResultName": "n8n-workflow-backups",
+          "cachedResultUrl": "https://github.com/shahid824/n8n-workflow-backups"
+        },
+        "filePath": "={{ 'workflows/' + $json.data.name.replace(/[^a-zA-Z0-9_-]/g, '-') + '.json' }}",
+        "fileContent": "={{ JSON.stringify($json.data, null, 2) }}",
+        "commitMessage": "Automated n8n workflow backup"
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        -32,
+        -16
+      ],
+      "id": "8d8df727-d490-4b14-8805-189d3385209c",
+      "name": "Create a file",
+      "webhookId": "78bf8291-8373-4419-a805-be8b21d48021",
+      "credentials": {
+        "githubApi": {
+          "id": "i2U26cpPrkPzVhFN",
+          "name": "GitHub account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Create a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "8E5SvqFy97f6c2qO",
+      "projectId": "TqIzKspkvA9aIzQA",
+      "createdAt": "2026-12-12T04:31:15.984Z",
+      "updatedAt": "2026-12-12T04:31:15.984Z"
+    }
+  ],
+  "activeVersion": null
+}
